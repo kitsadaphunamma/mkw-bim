@@ -1,23 +1,30 @@
 @echo off
-chcp 65001 >nul
 setlocal
-title ติดตั้ง MKW Tools (MKW BIM / Lapin)
+title MKW Tools installer (MKW BIM / Lapin)
+set "SRC=%~dp0"
+set "TPL=%~dp0..\templates\MKW Template.lapin"
 set FOUND=
-for %%D in ("%APPDATA%\com.mkwsolutionssale.bim" "%APPDATA%\ro.ciuntucbimstudio.lapin") do (
-  if exist "%%~D" (
-    set FOUND=1
-    if not exist "%%~D\scripts" mkdir "%%~D\scripts"
-    if not exist "%%~D\templates" mkdir "%%~D\templates"
-    copy /Y "%~dp0MKW_Tools.py" "%%~D\scripts\MKW_Tools.py" >/dev/null && echo [OK] ปุ่ม MKW Tools ^> %%~D\scripts
-    if exist "%%~D\templates\MKW Template*.lapin" (echo [OK] มีแม่แบบ MKW Template อยู่แล้วใน %%~D) else (copy /Y "%~dp0..\templates\MKW Template.lapin" "%%~D\templates\MKW Template.lapin" >/dev/null && echo [OK] แม่แบบ MKW Template ^> %%~D\templates)
-  )
-)
+call :one "%APPDATA%\com.mkwsolutionssale.bim"
+call :one "%APPDATA%\ro.ciuntucbimstudio.lapin"
 if not defined FOUND (
-  echo ยังไม่พบ MKW BIM หรือ Lapin ในเครื่อง - ติดตั้งโปรแกรมแล้วเปิด 1 ครั้ง จากนั้นรันไฟล์นี้อีกครั้ง
+  echo MKW BIM or Lapin not found. Install it, open it once, then run this file again.
   pause
   exit /b 1
 )
 echo.
-echo ในโปรแกรม: File ^> Preferences ^> ติ๊ก Developer extras แล้ว Ctrl+K พิมพ์ Script ^> Mine ^> MKW_Tools ^> Run ครั้งเดียว
-echo ปุ่มจะขึ้นใน My tools กลุ่ม MKW
+echo Done. In the program: File - Preferences - tick Developer extras,
+echo then Ctrl+K - Script - Mine - MKW_Tools - Run once. Buttons appear in My tools - MKW.
 pause
+exit /b 0
+
+:one
+if not exist "%~1" exit /b 0
+set FOUND=1
+if not exist "%~1\scripts" mkdir "%~1\scripts"
+if not exist "%~1\templates" mkdir "%~1\templates"
+copy /Y "%SRC%MKW_Tools.py" "%~1\scripts\MKW_Tools.py" >nul
+if exist "%~1\scripts\MKW_Tools.py" (echo [OK] MKW Tools - %~1\scripts) else (echo [FAILED] MKW Tools - %~1\scripts)
+if exist "%~1\templates\MKW Template*.lapin" (echo [OK] MKW Template already there - %~1\templates& exit /b 0)
+copy /Y "%TPL%" "%~1\templates\MKW Template.lapin" >nul
+if exist "%~1\templates\MKW Template.lapin" (echo [OK] MKW Template - %~1\templates) else (echo [FAILED] MKW Template - %~1\templates)
+exit /b 0
