@@ -93,7 +93,7 @@
     },
     {
       "schema": 1,
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "MKW Engineering & Solution Co., Ltd."
       },
@@ -128,8 +128,8 @@
       },
       "package": {
         "url": "packages/MKW_Tools.py",
-        "sha256": "5d3812aa7b282d03b656cd6283c7392266057aab5b27f2e093b6029f614fa1f2",
-        "size": 21517
+        "sha256": "0e0a02573c72a3c5c1a7714ef9321db4e87d5871e5194a3fd39687f9bf19d52e",
+        "size": 22268
       }
     }
   ]

@@ -1,4 +1,4 @@
-# lapin: name="MKW Tools", version="1.0.1", requires="scripting"
+# lapin: name="MKW Tools", version="1.0.2", requires="scripting"
 # lapin: description="MKW Engineering & Solution – ปุ่มเครื่องมือ: Type มาตรฐาน MKW (ประตู หน้าต่าง ผนัง เสา คาน พื้น) และกำแพงกันดิน คสล. มีครีบ"
 """
 MKW Tools สำหรับโปรแกรม Lapin (ฟรี MIT) – ใช้งานด้วยการกดปุ่ม ไม่ต้องสั่งผ่าน AI จึงไม่เสียโทเค็น
@@ -130,6 +130,16 @@ def _area(q):
     return abs(sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))) / 2
 
 
+def _signed_volume(faces):
+    """ปริมาตรจากผิว (ทฤษฎีไดเวอร์เจนซ์): บวก = หน้าหันออกนอกชิ้น"""
+    V = 0.0
+    for p in faces:
+        for i in range(1, len(p) - 1):
+            a, b, c = p[0], p[i], p[i + 1]
+            V += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6
+    return V
+
+
 def _clip(poly, zlo, zhi):
     def cut(p, z, above):
         o = []
@@ -171,8 +181,10 @@ def rw_elements(v):
                 if trans:
                     x, y = x * D[0] + y * N[0], x * D[1] + y * N[1]
                 g.append([round(v['x0'] + x * ca - y * sa, 4), round(v['y0'] + x * sa + y * ca, 4), round(z - Df, 4)])
-            out.append({"outer": g})
-        return {"faces": out}
+            out.append(g)
+        if _signed_volume(out) < 0:          # ทุกหน้าหันออกนอกชิ้นเสมอ (ครีบวาดตามเข็ม / ช่วงหักมุมสะท้อนกลับด้าน)
+            out = [g[::-1] for g in out]
+        return {"faces": [{"outer": g} for g in out]}
 
     el = [("ฐานราก ช่วงเต็มความสูง", "IfcFooting", ("STRIP_FOOTING", None), world(_box(0, L, -toe, ts + heel, 0, tb)), L * B * tb, "ฐานราก"),
           (f"Shear key {kw:.2f}×{kd:.2f}", "IfcFooting", ("USERDEFINED", "SHEAR KEY"), world(_box(0, L, 0, kw, -kd, 0)), L * kw * kd, "Shear key")]
