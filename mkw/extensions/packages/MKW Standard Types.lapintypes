@@ -1,0 +1,1077 @@
+{
+  "format": "lapin-type-pack",
+  "version": 1,
+  "lapin": {
+    "envelope": 1,
+    "app": "0.1.2322",
+    "created": "2026-11-29T16:18:28Z",
+    "source": "MKW Template \u2013 MKW Engineering \u0026 Solution"
+  },
+  "name": "MKW Standard Types",
+  "types": [
+    {
+      "ref": "3lACIIyHb6yg$Hod1Wl2V8",
+      "class": "IfcDoorType",
+      "name": "D1 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E17\u0E32\u0E07\u0E40\u0E02\u0E49\u0E32 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E40\u0E14\u0E35\u0E48\u0E22\u0E27 \u0E44\u0E21\u0E49\u0E08\u0E23\u0E34\u0E07 1000\u00D72200",
+      "predefinedType": "DOOR",
+      "attrs": {
+        "mark": "D1",
+        "operationType": "SINGLE_SWING_LEFT",
+        "spec": {
+          "kind": "door",
+          "name": "D1 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E17\u0E32\u0E07\u0E40\u0E02\u0E49\u0E32 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E40\u0E14\u0E35\u0E48\u0E22\u0E27 \u0E44\u0E21\u0E49\u0E08\u0E23\u0E34\u0E07 1000\u00D72200",
+          "mark": "D1",
+          "width": 1,
+          "height": 2.2,
+          "sillHeight": 0,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.06,
+            "transom": 0.06,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.1,
+            "depth": 0.06,
+            "leafThickness": 0.04,
+            "glassThickness": 0.024
+          },
+          "columns": [
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "swing-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": false
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0
+          },
+          "threshold": 0.02,
+          "colors": {
+            "frame": "#8b5a2b",
+            "glass": "#9cc8e8",
+            "leaf": "#b07a45"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E27\u0E07\u0E01\u0E1A\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01",
+            "leaf": "\u0E1A\u0E32\u0E19\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E1B\u0E23\u0E30\u0E15\u0E39"
+          },
+          "isDoor": true
+        }
+      }
+    },
+    {
+      "ref": "3NXZc6SRjEIBjPHnL_f1H8",
+      "class": "IfcDoorType",
+      "name": "D2 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E2D\u0E19 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E40\u0E14\u0E35\u0E48\u0E22\u0E27 900\u00D72000",
+      "predefinedType": "DOOR",
+      "attrs": {
+        "mark": "D2",
+        "operationType": "SINGLE_SWING_LEFT",
+        "spec": {
+          "kind": "door",
+          "name": "D2 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E2D\u0E19 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E40\u0E14\u0E35\u0E48\u0E22\u0E27 900\u00D72000",
+          "mark": "D2",
+          "width": 0.9,
+          "height": 2,
+          "sillHeight": 0,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.06,
+            "transom": 0.06,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.1,
+            "depth": 0.06,
+            "leafThickness": 0.04,
+            "glassThickness": 0.024
+          },
+          "columns": [
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "swing-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": false
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0
+          },
+          "threshold": 0.02,
+          "colors": {
+            "frame": "#8b5a2b",
+            "glass": "#9cc8e8",
+            "leaf": "#b07a45"
+          },
+          "isExternal": false,
+          "materials": {
+            "frame": "\u0E27\u0E07\u0E01\u0E1A\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01",
+            "leaf": "\u0E1A\u0E32\u0E19\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E1B\u0E23\u0E30\u0E15\u0E39"
+          },
+          "isDoor": true
+        }
+      }
+    },
+    {
+      "ref": "2zv49G6uX0OvvlZ$NYSSPk",
+      "class": "IfcDoorType",
+      "name": "D3 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E49\u0E33 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14 PVC 700\u00D72000",
+      "predefinedType": "DOOR",
+      "attrs": {
+        "mark": "D3",
+        "operationType": "SINGLE_SWING_LEFT",
+        "spec": {
+          "kind": "door",
+          "name": "D3 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E49\u0E33 \u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14 PVC 700\u00D72000",
+          "mark": "D3",
+          "width": 0.7,
+          "height": 2,
+          "sillHeight": 0,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.06,
+            "transom": 0.06,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.1,
+            "depth": 0.06,
+            "leafThickness": 0.04,
+            "glassThickness": 0.024
+          },
+          "columns": [
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "swing-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": false
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0
+          },
+          "threshold": 0.02,
+          "colors": {
+            "frame": "#e8e8e8",
+            "glass": "#9cc8e8",
+            "leaf": "#f2f2f2"
+          },
+          "isExternal": false,
+          "materials": {
+            "frame": "\u0E27\u0E07\u0E01\u0E1A\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01",
+            "leaf": "\u0E1A\u0E32\u0E19\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E1B\u0E23\u0E30\u0E15\u0E39"
+          },
+          "isDoor": true
+        }
+      }
+    },
+    {
+      "ref": "3N9Bnnhq17Ie3TAAHRoDl8",
+      "class": "IfcDoorType",
+      "name": "D4 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E1A\u0E32\u0E19\u0E04\u0E39\u0E48 \u0E40\u0E1B\u0E34\u0E14\u0E2D\u0E2D\u0E01 1600\u00D72200",
+      "predefinedType": "DOOR",
+      "attrs": {
+        "mark": "D4",
+        "operationType": "DOUBLE_DOOR_SINGLE_SWING",
+        "spec": {
+          "kind": "door",
+          "name": "D4 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E1A\u0E32\u0E19\u0E04\u0E39\u0E48 \u0E40\u0E1B\u0E34\u0E14\u0E2D\u0E2D\u0E01 1600\u00D72200",
+          "mark": "D4",
+          "width": 1.6,
+          "height": 2.2,
+          "sillHeight": 0,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.06,
+            "transom": 0.06,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.1,
+            "depth": 0.06,
+            "leafThickness": 0.04,
+            "glassThickness": 0.024
+          },
+          "columns": [
+            1,
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "swing-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": false
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "operation": "swing-right",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": false
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0
+          },
+          "threshold": 0.02,
+          "colors": {
+            "frame": "#8b5a2b",
+            "glass": "#9cc8e8",
+            "leaf": "#b07a45"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E27\u0E07\u0E01\u0E1A\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01",
+            "leaf": "\u0E1A\u0E32\u0E19\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E1B\u0E23\u0E30\u0E15\u0E39"
+          },
+          "isDoor": true
+        }
+      }
+    },
+    {
+      "ref": "3H1MPMoWj68AaMLYEEQrFv",
+      "class": "IfcDoorType",
+      "name": "D5 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E01\u0E23\u0E30\u0E08\u0E01 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 2 \u0E1A\u0E32\u0E19 1800\u00D72200",
+      "predefinedType": "DOOR",
+      "attrs": {
+        "mark": "D5",
+        "operationType": "DOUBLE_DOOR_SLIDING",
+        "spec": {
+          "kind": "door",
+          "name": "D5 \u0E1B\u0E23\u0E30\u0E15\u0E39\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E01\u0E23\u0E30\u0E08\u0E01 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 2 \u0E1A\u0E32\u0E19 1800\u00D72200",
+          "mark": "D5",
+          "width": 1.8,
+          "height": 2.2,
+          "sillHeight": 0,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.06,
+            "transom": 0.06,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.1,
+            "depth": 0.06,
+            "leafThickness": 0.04,
+            "glassThickness": 0.024
+          },
+          "columns": [
+            1,
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "door-sliding-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "operation": "door-sliding-right",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0
+          },
+          "threshold": 0.02,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E27\u0E07\u0E01\u0E1A\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01",
+            "leaf": "\u0E1A\u0E32\u0E19\u0E1B\u0E23\u0E30\u0E15\u0E39",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E1B\u0E23\u0E30\u0E15\u0E39"
+          },
+          "isDoor": true
+        }
+      }
+    },
+    {
+      "ref": "2AF1s3Z3bEEg$Hf$Wdm4JK",
+      "class": "IfcWindowType",
+      "name": "W1 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1200\u00D71100",
+      "predefinedType": "WINDOW",
+      "attrs": {
+        "mark": "W1",
+        "partitioningType": "DOUBLE_PANEL_VERTICAL",
+        "spec": {
+          "kind": "window",
+          "name": "W1 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1200\u00D71100",
+          "mark": "W1",
+          "width": 1.2,
+          "height": 1.1,
+          "sillHeight": 1,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.05,
+            "transom": 0.05,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.05,
+            "depth": 0.05,
+            "leafThickness": 0.04,
+            "glassThickness": 0.006
+          },
+          "columns": [
+            1,
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "sliding-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "operation": "sliding-right",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0.05
+          },
+          "threshold": 0,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2D\u0E1A\u0E2A\u0E35",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01\u0E43\u0E2A 6 \u0E21\u0E21.",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07"
+          },
+          "isDoor": false
+        }
+      }
+    },
+    {
+      "ref": "0aNE0$aVzFj9Siael7GEgI",
+      "class": "IfcWindowType",
+      "name": "W2 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1800\u00D71100",
+      "predefinedType": "WINDOW",
+      "attrs": {
+        "mark": "W2",
+        "partitioningType": "DOUBLE_PANEL_VERTICAL",
+        "spec": {
+          "kind": "window",
+          "name": "W2 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1800\u00D71100",
+          "mark": "W2",
+          "width": 1.8,
+          "height": 1.1,
+          "sillHeight": 1,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.05,
+            "transom": 0.05,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.05,
+            "depth": 0.05,
+            "leafThickness": 0.04,
+            "glassThickness": 0.006
+          },
+          "columns": [
+            1,
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "sliding-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "operation": "sliding-right",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0.05
+          },
+          "threshold": 0,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2D\u0E1A\u0E2A\u0E35",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01\u0E43\u0E2A 6 \u0E21\u0E21.",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07"
+          },
+          "isDoor": false
+        }
+      }
+    },
+    {
+      "ref": "3oWYaBFsjA_8ZvydkGrhKE",
+      "class": "IfcWindowType",
+      "name": "W3 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E01\u0E23\u0E30\u0E17\u0E38\u0E49\u0E07 \u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E49\u0E33 600\u00D7600",
+      "predefinedType": "WINDOW",
+      "attrs": {
+        "mark": "W3",
+        "partitioningType": "SINGLE_PANEL",
+        "spec": {
+          "kind": "window",
+          "name": "W3 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E01\u0E23\u0E30\u0E17\u0E38\u0E49\u0E07 \u0E2B\u0E49\u0E2D\u0E07\u0E19\u0E49\u0E33 600\u00D7600",
+          "mark": "W3",
+          "width": 0.6,
+          "height": 0.6,
+          "sillHeight": 1.6,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.05,
+            "transom": 0.05,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.05,
+            "depth": 0.05,
+            "leafThickness": 0.04,
+            "glassThickness": 0.006
+          },
+          "columns": [
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "top-hung",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0.05
+          },
+          "threshold": 0,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2D\u0E1A\u0E2A\u0E35",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01\u0E43\u0E2A 6 \u0E21\u0E21.",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07"
+          },
+          "isDoor": false
+        }
+      }
+    },
+    {
+      "ref": "11L358jC5BgxM9eThMI3Jh",
+      "class": "IfcWindowType",
+      "name": "W4 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E04\u0E39\u0E48 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1200\u00D71200",
+      "predefinedType": "WINDOW",
+      "attrs": {
+        "mark": "W4",
+        "partitioningType": "DOUBLE_PANEL_VERTICAL",
+        "spec": {
+          "kind": "window",
+          "name": "W4 \u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07\u0E1A\u0E32\u0E19\u0E40\u0E1B\u0E34\u0E14\u0E04\u0E39\u0E48 \u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21 1200\u00D71200",
+          "mark": "W4",
+          "width": 1.2,
+          "height": 1.2,
+          "sillHeight": 0.9,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.05,
+            "transom": 0.05,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.05,
+            "depth": 0.05,
+            "leafThickness": 0.04,
+            "glassThickness": 0.006
+          },
+          "columns": [
+            1,
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "side-left",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "operation": "side-right",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0.05
+          },
+          "threshold": 0,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2D\u0E1A\u0E2A\u0E35",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01\u0E43\u0E2A 6 \u0E21\u0E21.",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07"
+          },
+          "isDoor": false
+        }
+      }
+    },
+    {
+      "ref": "0F8uzjkFD1TRt68kJQxOhZ",
+      "class": "IfcWindowType",
+      "name": "W5 \u0E0A\u0E48\u0E2D\u0E07\u0E41\u0E2A\u0E07\u0E01\u0E23\u0E30\u0E08\u0E01\u0E15\u0E34\u0E14\u0E15\u0E32\u0E22 600\u00D71200",
+      "predefinedType": "WINDOW",
+      "attrs": {
+        "mark": "W5",
+        "partitioningType": "SINGLE_PANEL",
+        "spec": {
+          "kind": "window",
+          "name": "W5 \u0E0A\u0E48\u0E2D\u0E07\u0E41\u0E2A\u0E07\u0E01\u0E23\u0E30\u0E08\u0E01\u0E15\u0E34\u0E14\u0E15\u0E32\u0E22 600\u00D71200",
+          "mark": "W5",
+          "width": 0.6,
+          "height": 1.2,
+          "sillHeight": 0.9,
+          "frame": {
+            "depth": 0.1,
+            "width": 0.05,
+            "mullion": 0.05,
+            "transom": 0.05,
+            "offset": 0
+          },
+          "sash": {
+            "width": 0.05,
+            "depth": 0.05,
+            "leafThickness": 0.04,
+            "glassThickness": 0.006
+          },
+          "columns": [
+            1
+          ],
+          "rows": [
+            1
+          ],
+          "panels": [
+            {
+              "col": 0,
+              "row": 0,
+              "operation": "fixed",
+              "colSpan": 1,
+              "rowSpan": 1,
+              "glazed": true
+            }
+          ],
+          "board": {
+            "interior": 0,
+            "exterior": 0.05
+          },
+          "threshold": 0,
+          "colors": {
+            "frame": "#3a3d40",
+            "glass": "#9cc8e8",
+            "leaf": "#3a3d40"
+          },
+          "isExternal": true,
+          "materials": {
+            "frame": "\u0E2D\u0E25\u0E39\u0E21\u0E34\u0E40\u0E19\u0E35\u0E22\u0E21\u0E2D\u0E1A\u0E2A\u0E35",
+            "glass": "\u0E01\u0E23\u0E30\u0E08\u0E01\u0E43\u0E2A 6 \u0E21\u0E21.",
+            "hardware": "\u0E2D\u0E38\u0E1B\u0E01\u0E23\u0E13\u0E4C\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E48\u0E32\u0E07"
+          },
+          "isDoor": false
+        }
+      }
+    },
+    {
+      "ref": "3J39oxOnjBHwlPNjlCSkng",
+      "class": "IfcWallType",
+      "name": "WL1 \u0E1C\u0E19\u0E31\u0E07\u0E01\u0E48\u0E2D\u0E2D\u0E34\u0E10\u0E21\u0E2D\u0E0D\u0E04\u0E23\u0E36\u0E48\u0E07\u0E41\u0E1C\u0E48\u0E19 \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 10 \u0E0B\u0E21.",
+      "predefinedType": "STANDARD",
+      "attrs": {
+        "mark": "WL1"
+      },
+      "material": "0i2xqmBVv3JQ0HA$DnDRKg"
+    },
+    {
+      "ref": "3J2M1m7tn3YeGqBY2knLb6",
+      "class": "IfcWallType",
+      "name": "WL2 \u0E1C\u0E19\u0E31\u0E07\u0E01\u0E48\u0E2D\u0E2D\u0E34\u0E10\u0E21\u0E2D\u0E0D\u0E40\u0E15\u0E47\u0E21\u0E41\u0E1C\u0E48\u0E19 \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 20 \u0E0B\u0E21.",
+      "predefinedType": "STANDARD",
+      "attrs": {
+        "mark": "WL2"
+      },
+      "material": "1lEm5W2AvFcwzNB_rYss$w"
+    },
+    {
+      "ref": "3j4Jy565527QciEZLRgHbY",
+      "class": "IfcWallType",
+      "name": "WL3 \u0E1C\u0E19\u0E31\u0E07\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32 7.5 \u0E0B\u0E21. \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 10 \u0E0B\u0E21.",
+      "predefinedType": "STANDARD",
+      "attrs": {
+        "mark": "WL3"
+      },
+      "material": "3WszSKoG18QeygSI$zVBcv"
+    },
+    {
+      "ref": "1EfwwQ7wHDZ82Fil2o27yd",
+      "class": "IfcWallType",
+      "name": "WL4 \u0E1C\u0E19\u0E31\u0E07\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32 10 \u0E0B\u0E21. \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 12.5 \u0E0B\u0E21.",
+      "predefinedType": "STANDARD",
+      "attrs": {
+        "mark": "WL4"
+      },
+      "material": "1FN3FgPuXDfOOq$lKGdiqw"
+    },
+    {
+      "ref": "273ej09lvAbx2KxupCu6AL",
+      "class": "IfcWallType",
+      "name": "WL5 \u0E1C\u0E19\u0E31\u0E07 \u0E04\u0E2A\u0E25. \u0E2B\u0E19\u0E32 20 \u0E0B\u0E21. (\u0E1C\u0E19\u0E31\u0E07\u0E23\u0E31\u0E1A\u0E41\u0E23\u0E07/\u0E1C\u0E19\u0E31\u0E07\u0E25\u0E34\u0E1F\u0E15\u0E4C)",
+      "predefinedType": "STANDARD",
+      "attrs": {
+        "mark": "WL5"
+      },
+      "material": "08sjakezH7GhNNFgNhZBjJ"
+    },
+    {
+      "ref": "0lHiLgZzT7BeagzCd6h98t",
+      "class": "IfcColumnType",
+      "name": "C1 \u0E40\u0E2A\u0E32 \u0E04\u0E2A\u0E25. 20\u00D720 \u0E0B\u0E21.",
+      "predefinedType": "COLUMN",
+      "attrs": {
+        "height": 3,
+        "mark": "C1",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.2,
+          "depth": 0.2
+        }
+      }
+    },
+    {
+      "ref": "2tvuRq_AD7GeR1ITM6iiPm",
+      "class": "IfcColumnType",
+      "name": "C2 \u0E40\u0E2A\u0E32 \u0E04\u0E2A\u0E25. 25\u00D725 \u0E0B\u0E21.",
+      "predefinedType": "COLUMN",
+      "attrs": {
+        "height": 3,
+        "mark": "C2",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.25,
+          "depth": 0.25
+        }
+      }
+    },
+    {
+      "ref": "2m06ayknzE5BAU8msFSH1W",
+      "class": "IfcColumnType",
+      "name": "C3 \u0E40\u0E2A\u0E32 \u0E04\u0E2A\u0E25. 30\u00D730 \u0E0B\u0E21.",
+      "predefinedType": "COLUMN",
+      "attrs": {
+        "height": 3,
+        "mark": "C3",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.3,
+          "depth": 0.3
+        }
+      }
+    },
+    {
+      "ref": "0Yt6Q0NcL3FBWqGcVPN0SY",
+      "class": "IfcBeamType",
+      "name": "B1 \u0E04\u0E32\u0E19 \u0E04\u0E2A\u0E25. 20\u00D740 \u0E0B\u0E21.",
+      "predefinedType": "BEAM",
+      "attrs": {
+        "mark": "B1",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.2,
+          "depth": 0.4
+        }
+      }
+    },
+    {
+      "ref": "0QCicps01368JZBhs1S8cS",
+      "class": "IfcBeamType",
+      "name": "B2 \u0E04\u0E32\u0E19 \u0E04\u0E2A\u0E25. 25\u00D750 \u0E0B\u0E21.",
+      "predefinedType": "BEAM",
+      "attrs": {
+        "mark": "B2",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.25,
+          "depth": 0.5
+        }
+      }
+    },
+    {
+      "ref": "2kDjgNtsf8cgITR5NKLNlK",
+      "class": "IfcBeamType",
+      "name": "B3 \u0E04\u0E32\u0E19 \u0E04\u0E2A\u0E25. 30\u00D760 \u0E0B\u0E21.",
+      "predefinedType": "BEAM",
+      "attrs": {
+        "mark": "B3",
+        "material": "2TINjzMzXEYxKlf$oplwCN",
+        "section": {
+          "kind": "rectangle",
+          "width": 0.3,
+          "depth": 0.6
+        }
+      }
+    },
+    {
+      "ref": "3pwn9ScjfATBAkGawuYzyr",
+      "class": "IfcSlabType",
+      "name": "S1 \u0E1E\u0E37\u0E49\u0E19 \u0E04\u0E2A\u0E25. \u0E2B\u0E25\u0E48\u0E2D\u0E43\u0E19\u0E17\u0E35\u0E48 \u0E2B\u0E19\u0E32 12 \u0E0B\u0E21.",
+      "predefinedType": "FLOOR",
+      "attrs": {
+        "mark": "S1"
+      },
+      "material": "1yM6qhdonEtwNwJD9q7dL7"
+    },
+    {
+      "ref": "2kbNAKWNvE0heFFaoL6wIo",
+      "class": "IfcSlabType",
+      "name": "S2 \u0E1E\u0E37\u0E49\u0E19\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08\u0E23\u0E39\u0E1B \u002B Topping \u0E2B\u0E19\u0E32 5 \u0E0B\u0E21. (\u0E23\u0E27\u0E21 10 \u0E0B\u0E21.)",
+      "predefinedType": "FLOOR",
+      "attrs": {
+        "mark": "S2"
+      },
+      "material": "28GCXh5fz9pA_QBKR8Ydsj"
+    }
+  ],
+  "resources": [
+    {
+      "ref": "0i2xqmBVv3JQ0HA$DnDRKg",
+      "class": "IfcMaterialLayerSet",
+      "name": "WL1 \u0E1C\u0E19\u0E31\u0E07\u0E01\u0E48\u0E2D\u0E2D\u0E34\u0E10\u0E21\u0E2D\u0E0D\u0E04\u0E23\u0E36\u0E48\u0E07\u0E41\u0E1C\u0E48\u0E19 \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 10 \u0E0B\u0E21.",
+      "attrs": {
+        "layers": [
+          {
+            "material": "2J_AJw4aP2TBsJY3C0RU8I",
+            "thickness": 0.015,
+            "core": false
+          },
+          {
+            "material": "1oMxEx6dD5yx0aI5YG2LM1",
+            "thickness": 0.07,
+            "core": true
+          },
+          {
+            "material": "2J_AJw4aP2TBsJY3C0RU8I",
+            "thickness": 0.015,
+            "core": false
+          }
+        ]
+      }
+    },
+    {
+      "ref": "1lEm5W2AvFcwzNB_rYss$w",
+      "class": "IfcMaterialLayerSet",
+      "name": "WL2 \u0E1C\u0E19\u0E31\u0E07\u0E01\u0E48\u0E2D\u0E2D\u0E34\u0E10\u0E21\u0E2D\u0E0D\u0E40\u0E15\u0E47\u0E21\u0E41\u0E1C\u0E48\u0E19 \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 20 \u0E0B\u0E21.",
+      "attrs": {
+        "layers": [
+          {
+            "material": "2J_AJw4aP2TBsJY3C0RU8I",
+            "thickness": 0.015,
+            "core": false
+          },
+          {
+            "material": "1oMxEx6dD5yx0aI5YG2LM1",
+            "thickness": 0.17,
+            "core": true
+          },
+          {
+            "material": "2J_AJw4aP2TBsJY3C0RU8I",
+            "thickness": 0.015,
+            "core": false
+          }
+        ]
+      }
+    },
+    {
+      "ref": "3WszSKoG18QeygSI$zVBcv",
+      "class": "IfcMaterialLayerSet",
+      "name": "WL3 \u0E1C\u0E19\u0E31\u0E07\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32 7.5 \u0E0B\u0E21. \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 10 \u0E0B\u0E21.",
+      "attrs": {
+        "layers": [
+          {
+            "material": "1k4_$kkHTFgxZL3FHzgLtd",
+            "thickness": 0.0125,
+            "core": false
+          },
+          {
+            "material": "2k8oRimr945hkeYJBzEnMT",
+            "thickness": 0.075,
+            "core": true
+          },
+          {
+            "material": "1k4_$kkHTFgxZL3FHzgLtd",
+            "thickness": 0.0125,
+            "core": false
+          }
+        ]
+      }
+    },
+    {
+      "ref": "1FN3FgPuXDfOOq$lKGdiqw",
+      "class": "IfcMaterialLayerSet",
+      "name": "WL4 \u0E1C\u0E19\u0E31\u0E07\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32 10 \u0E0B\u0E21. \u0E09\u0E32\u0E1A\u0E1B\u0E39\u0E19 2 \u0E14\u0E49\u0E32\u0E19 \u0E2B\u0E19\u0E32 12.5 \u0E0B\u0E21.",
+      "attrs": {
+        "layers": [
+          {
+            "material": "1k4_$kkHTFgxZL3FHzgLtd",
+            "thickness": 0.0125,
+            "core": false
+          },
+          {
+            "material": "2k8oRimr945hkeYJBzEnMT",
+            "thickness": 0.1,
+            "core": true
+          },
+          {
+            "material": "1k4_$kkHTFgxZL3FHzgLtd",
+            "thickness": 0.0125,
+            "core": false
+          }
+        ]
+      }
+    },
+    {
+      "ref": "08sjakezH7GhNNFgNhZBjJ",
+      "class": "IfcMaterialLayerSet",
+      "name": "WL5 \u0E1C\u0E19\u0E31\u0E07 \u0E04\u0E2A\u0E25. \u0E2B\u0E19\u0E32 20 \u0E0B\u0E21. (\u0E1C\u0E19\u0E31\u0E07\u0E23\u0E31\u0E1A\u0E41\u0E23\u0E07/\u0E1C\u0E19\u0E31\u0E07\u0E25\u0E34\u0E1F\u0E15\u0E4C)",
+      "attrs": {
+        "layers": [
+          {
+            "material": "2TINjzMzXEYxKlf$oplwCN",
+            "thickness": 0.2,
+            "core": true
+          }
+        ]
+      }
+    },
+    {
+      "ref": "2TINjzMzXEYxKlf$oplwCN",
+      "class": "IfcMaterial",
+      "name": "\u0E04\u0E2D\u0E19\u0E01\u0E23\u0E35\u0E15 \u0E04\u0E2A\u0E25. fc\u0027 240 ksc",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "1yM6qhdonEtwNwJD9q7dL7",
+      "class": "IfcMaterialLayerSet",
+      "name": "S1 \u0E1E\u0E37\u0E49\u0E19 \u0E04\u0E2A\u0E25. \u0E2B\u0E25\u0E48\u0E2D\u0E43\u0E19\u0E17\u0E35\u0E48 \u0E2B\u0E19\u0E32 12 \u0E0B\u0E21.",
+      "attrs": {
+        "layers": [
+          {
+            "material": "0NRmNgFYX7i8erYe8WlJu2",
+            "thickness": 0.02,
+            "core": false
+          },
+          {
+            "material": "2TINjzMzXEYxKlf$oplwCN",
+            "thickness": 0.12,
+            "core": true
+          }
+        ]
+      }
+    },
+    {
+      "ref": "28GCXh5fz9pA_QBKR8Ydsj",
+      "class": "IfcMaterialLayerSet",
+      "name": "S2 \u0E1E\u0E37\u0E49\u0E19\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08\u0E23\u0E39\u0E1B \u002B Topping \u0E2B\u0E19\u0E32 5 \u0E0B\u0E21. (\u0E23\u0E27\u0E21 10 \u0E0B\u0E21.)",
+      "attrs": {
+        "layers": [
+          {
+            "material": "0NRmNgFYX7i8erYe8WlJu2",
+            "thickness": 0.02,
+            "core": false
+          },
+          {
+            "material": "2TINjzMzXEYxKlf$oplwCN",
+            "thickness": 0.05,
+            "core": true
+          },
+          {
+            "material": "3D4Z8MubXClv980Yj57VbA",
+            "thickness": 0.05,
+            "core": false
+          }
+        ]
+      }
+    },
+    {
+      "ref": "2J_AJw4aP2TBsJY3C0RU8I",
+      "class": "IfcMaterial",
+      "name": "\u0E1B\u0E39\u0E19\u0E09\u0E32\u0E1A",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "1oMxEx6dD5yx0aI5YG2LM1",
+      "class": "IfcMaterial",
+      "name": "\u0E2D\u0E34\u0E10\u0E21\u0E2D\u0E0D",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "1k4_$kkHTFgxZL3FHzgLtd",
+      "class": "IfcMaterial",
+      "name": "\u0E1B\u0E39\u0E19\u0E09\u0E32\u0E1A\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "2k8oRimr945hkeYJBzEnMT",
+      "class": "IfcMaterial",
+      "name": "\u0E2D\u0E34\u0E10\u0E21\u0E27\u0E25\u0E40\u0E1A\u0E32",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "0NRmNgFYX7i8erYe8WlJu2",
+      "class": "IfcMaterial",
+      "name": "\u0E27\u0E31\u0E2A\u0E14\u0E38\u0E1B\u0E39\u0E1C\u0E34\u0E27",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    },
+    {
+      "ref": "3D4Z8MubXClv980Yj57VbA",
+      "class": "IfcMaterial",
+      "name": "\u0E41\u0E1C\u0E48\u0E19\u0E1E\u0E37\u0E49\u0E19\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08\u0E23\u0E39\u0E1B",
+      "attrs": {
+        "color": "#c9ced6"
+      }
+    }
+  ]
+}

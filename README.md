@@ -1,5 +1,7 @@
 # Lapin
 
+> **MKW BIM fork** – เครื่องมือของ MKW Engineering & Solution อยู่ใน [`mkw/`](mkw/README.md) (ภาษาไทย). ส่วนอื่นคือ Lapin ต้นฉบับ.
+
 BIM authoring for architects and engineers.
 
 Lapin is a desktop application and a classic modeller on the IFC schema. Its interface

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "version": "1.0.1",
+  "author": {
+    "name": "MKW Engineering & Solution Co., Ltd."
+  },
+  "license": "MIT",
+  "lapin": ">=0.1.2322",
+  "languages": [
+    "th"
+  ],
+  "id": "mkw.template",
+  "name": "MKW Template – แม่แบบโปรเจกต์ MKW",
+  "kind": "template",
+  "summary": "ชั้น ฐานราก −1.50 / ชั้น 1 / ชั้น 2 +3.00 / หลังคา +6.00 พร้อม Type มาตรฐาน MKW 23 รายการ และปุ่ม MKW Tools ฝังในโปรเจกต์",
+  "tags": [
+    "mkw",
+    "thai",
+    "template"
+  ],
+  "contents": {
+    "file": "MKW Template.lapin",
+    "items": [
+      "MKW Template"
+    ]
+  },
+  "package": {
+    "url": "packages/MKW Template.lapin",
+    "sha256": "bfe866c54fc8e17ca2c7dd0ab5afca043ca4e164ef2673ba77fa55f803d2f3e4",
+    "size": 29590
+  }
+}

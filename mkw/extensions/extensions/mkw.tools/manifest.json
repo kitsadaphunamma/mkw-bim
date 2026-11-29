@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "version": "1.0.1",
+  "author": {
+    "name": "MKW Engineering & Solution Co., Ltd."
+  },
+  "license": "MIT",
+  "lapin": ">=0.1.2322",
+  "languages": [
+    "th"
+  ],
+  "id": "mkw.tools",
+  "name": "MKW Tools – ปุ่มเครื่องมือ MKW",
+  "kind": "script",
+  "requires": [
+    "scripting"
+  ],
+  "permissions": [
+    "model.read",
+    "model.write"
+  ],
+  "summary": "ปุ่ม Type มาตรฐาน MKW, แผงกำแพงกันดิน คสล. มีครีบ (ค่าเริ่มต้นกรณี 001 RW02-A1) และสรุปปริมาตรคอนกรีต – ใช้ได้บนเดสก์ท็อป",
+  "tags": [
+    "mkw",
+    "retaining-wall",
+    "concrete"
+  ],
+  "contents": {
+    "file": "MKW_Tools.py",
+    "items": [
+      "Type มาตรฐาน MKW",
+      "กำแพงกันดิน MKW",
+      "ปริมาตรคอนกรีต MKW"
+    ]
+  },
+  "package": {
+    "url": "packages/MKW_Tools.py",
+    "sha256": "5d3812aa7b282d03b656cd6283c7392266057aab5b27f2e093b6029f614fa1f2",
+    "size": 21517
+  }
+}
