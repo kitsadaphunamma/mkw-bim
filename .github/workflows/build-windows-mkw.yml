@@ -58,8 +58,12 @@ jobs:
         shell: bash
         run: test -f engine/native/win-x64/manifoldc.dll || node scripts/build-manifold.mjs
       - run: pnpm install --frozen-lockfile
+      # msvc-dev-cmd sets Platform=x64, which dotnet takes as the solution platform (MSB4126): cleared here.
       - name: Build ${{ env.PRODUCT }}
-        run: pnpm build:product ${{ env.PRODUCT }}
+        shell: pwsh
+        run: |
+          Remove-Item Env:Platform -ErrorAction SilentlyContinue
+          pnpm build:product $env:PRODUCT
       # The MKW tools and template beside the installer, so one download has everything.
       - name: Add MKW tools
         shell: bash
