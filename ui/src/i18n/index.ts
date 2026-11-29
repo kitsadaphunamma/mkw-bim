@@ -16,7 +16,7 @@
  */
 
 import { create } from 'zustand';
-import { rebrand } from '../platform/brand';
+import { brand, rebrand } from '../platform/brand';
 
 /** A language's phrases: the exact ones, and those with a number or a name in them. */
 export interface Language {
@@ -128,7 +128,8 @@ export const LANGUAGES: { id: Lang; name: string }[] = [
 const isLang = (x: unknown): x is Lang => LANGUAGES.some((l) => l.id === x);
 
 function stored(): Lang {
-  try { const v = localStorage.getItem('lapin.lang'); return isLang(v) ? v : 'en'; } catch { return 'en'; }
+  const first: Lang = isLang(brand.lang ?? null) ? brand.lang as Lang : 'en';
+  try { const v = localStorage.getItem('lapin.lang'); return isLang(v) ? v : first; } catch { return first; }
 }
 
 export const useLang = create<{ lang: Lang }>(() => ({ lang: stored() }));

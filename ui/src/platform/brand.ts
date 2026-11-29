@@ -16,6 +16,8 @@ export interface Brand {
   accent?: { light: string; dark: string };
   /** The line under the name on the start screen, and its first hint. */
   tagline?: string; hint?: string;
+  /** The interface's language before the user chooses one ("th" for MKW BIM); English when unset. */
+  lang?: string;
 }
 export interface ProductInfo { id: string; name: string; brand: Brand; modules: string[]; disciplines?: string[] | null; tabs?: Record<string, number> | null; /** The levels a new project starts with, when the edition says. */ storeys?: unknown[] | null }
 

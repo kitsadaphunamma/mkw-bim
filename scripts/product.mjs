@@ -108,6 +108,7 @@ export function resolveProduct(root, productId, { target = 'desktop' } = {}) {
       ...(product.brand?.accent ? { accent: product.brand.accent } : {}),
       ...(product.brand?.tagline ? { tagline: product.brand.tagline } : {}),
       ...(product.brand?.hint ? { hint: product.brand.hint } : {}),
+      ...(product.brand?.lang ? { lang: product.brand.lang } : {}),
       ...(product.brand?.icons ? { icons: product.brand.icons } : {}),
     },
     /** The ribbon's tabs placed otherwise (tab id → order, lower first): the product's own work first. */

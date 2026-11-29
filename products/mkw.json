@@ -11,9 +11,10 @@
       "light": "#0B4F8C",
       "dark": "#5DA9E9"
     },
-    "tagline": "BIM for engineering & construction · MKW Engineering & Solution",
-    "hint": "MKW tools: My tools → MKW (standard types, retaining wall, concrete volumes)",
-    "icons": "desktop/brands/mkw/icons"
+    "tagline": "BIM สำหรับงานวิศวกรรมและก่อสร้าง · MKW Engineering & Solution",
+    "hint": "เครื่องมือ MKW: แท็บ My tools → กลุ่ม MKW (Type มาตรฐาน, กำแพงกันดิน, ปริมาตรคอนกรีต)",
+    "icons": "desktop/brands/mkw/icons",
+    "lang": "th"
   },
   "modules": [
     "architecture",
