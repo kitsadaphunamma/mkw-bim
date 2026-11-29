@@ -24,6 +24,9 @@ concurrency:
   group: build-windows-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     name: Windows x64
@@ -72,9 +75,25 @@ jobs:
           cp build/${PRODUCT}/bundle/nsis/*-setup.exe build/out/
           cp build/${PRODUCT}/bundle/nsis/*-portable.zip build/out/
           cp -r mkw build/out/mkw
+          (cd build/out && 7z a -tzip MKW_Tools.zip mkw >/dev/null)
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.PRODUCT }}-windows-x64
           path: build/out
           if-no-files-found: error
           retention-days: 30
+      # The latest build on the Releases page (one release, replaced each time):
+      # https://github.com/<owner>/mkw-bim/releases/tag/mkw-latest – no sign-in needed to download.
+      - name: Publish to Releases (mkw-latest)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete mkw-latest --cleanup-tag -y || true
+          ver=$(ls build/out/*-setup.exe | sed -E 's/.*_([0-9.]+)_x64-setup.exe/\1/')
+          gh release create mkw-latest --target "$GITHUB_SHA" --title "MKW BIM $ver (Windows x64)" --notes "MKW BIM $ver – MKW Engineering & Solution (based on Lapin, MIT).
+          - MKW BIM_${ver}_x64-setup.exe: the installer (per user, no admin). Windows SmartScreen: More info -> Run anyway.
+          - *-portable.zip: runs without installing.
+          - MKW_Tools.zip: MKW buttons and template (run mkw/tools/install-mkw-tools.bat after the first start)." \
+            build/out/*-setup.exe build/out/*-portable.zip build/out/MKW_Tools.zip
