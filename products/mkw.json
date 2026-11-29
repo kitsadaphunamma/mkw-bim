@@ -1,0 +1,42 @@
+{
+  "id": "mkw",
+  "name": "MKW BIM",
+  "description": "MKW Engineering & Solution – BIM for engineering and construction (based on Lapin, MIT)",
+  "brand": {
+    "name": "MKW BIM",
+    "short": "MKW BIM",
+    "identifier": "com.mkwsolutionssale.bim",
+    "mark": "M",
+    "accent": {
+      "light": "#0B4F8C",
+      "dark": "#5DA9E9"
+    },
+    "tagline": "BIM for engineering & construction · MKW Engineering & Solution",
+    "hint": "MKW tools: My tools → MKW (standard types, retaining wall, concrete volumes)",
+    "icons": "desktop/brands/mkw/icons"
+  },
+  "modules": [
+    "architecture",
+    "roofpanels",
+    "furniture",
+    "transport",
+    "structure",
+    "analysis",
+    "rebar",
+    "wood",
+    "steel",
+    "drafting",
+    "studio",
+    "phases",
+    "planning",
+    "civil",
+    "sitework",
+    "cost",
+    "mep",
+    "clash",
+    "speckle",
+    "archicad",
+    "scripting",
+    "graphs"
+  ]
+}

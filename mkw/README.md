@@ -14,6 +14,13 @@ repository นี้ fork มาจาก [Lapin](https://github.com/Ciuntuc-BIM
 
 Type มาตรฐาน MKW: ประตู D1–D5 · หน้าต่าง W1–W5 · ผนัง WL1–WL5 (อิฐมอญ อิฐมวลเบา คสล.) · เสา C1–C3 · คาน B1–B3 · พื้น S1–S2
 
+## โปรแกรม MKW BIM (ตัวติดตั้งชื่อ MKW)
+
+Lapin ฉบับแบรนด์ MKW: ชื่อ **MKW BIM** ไอคอน MKW สีน้ำเงิน-ส้ม ใช้ได้ทุกโมดูลเหมือน Lapin (`products/mkw.json`, ไอคอน `desktop/brands/mkw/icons`)
+GitHub สร้างตัวติดตั้งให้เองทุกครั้งที่แก้ (`.github/workflows/build-windows-mkw.yml`):
+**Actions → Build Windows (MKW BIM) → run ล่าสุด → Artifacts → `mkw-windows-x64`** (มี `MKW BIM_…_x64-setup.exe`, zip พกพา และโฟลเดอร์ `mkw`)
+ติดตั้งคู่กับ Lapin เดิมได้ (แยกโปรแกรมและแยกโฟลเดอร์ผู้ใช้ `%APPDATA%\com.mkwsolutionssale.bim`)
+
 ## ติดตั้ง (Windows)
 
 1. ติดตั้ง Lapin เดสก์ท็อปจาก https://lapinbim.com/download/ (`Lapin-Windows-x64-setup.exe`) แล้วเปิด 1 ครั้ง

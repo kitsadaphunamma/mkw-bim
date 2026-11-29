@@ -1,0 +1,76 @@
+name: Build Windows (MKW BIM)
+
+# MKW BIM for Windows x64 – the NSIS installer and a portable zip, built on GitHub's Windows.
+# Runs by itself on every push to main that touches the app or this file, or by hand:
+# Actions → Build Windows (MKW BIM) → Run workflow. The packages are the run's artifacts
+# (Actions → the run → Artifacts → mkw-windows-x64). Unsigned (Authenticode): Windows SmartScreen
+# asks once, More info → Run anyway.
+
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Product (products/<id>.json)
+        default: mkw
+  push:
+    branches: [main]
+    paths:
+      - 'products/mkw.json'
+      - 'desktop/**'
+      - 'mkw/**'
+      - '.github/workflows/build-windows-mkw.yml'
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      PRODUCT: ${{ inputs.product || 'mkw' }}
+      CI: 'true'
+    steps:
+      # The whole history: the version is 0.1.<commit count> (scripts/build-product.mjs).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      # The MSVC environment (cl, link, rc) for the Tauri shell, as docs/release-windows.md asks.
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      # manifold's DLL is committed (engine/native/win-x64/manifoldc.dll); built only if it is missing.
+      - name: manifold
+        shell: bash
+        run: test -f engine/native/win-x64/manifoldc.dll || node scripts/build-manifold.mjs
+      - run: pnpm install --frozen-lockfile
+      - name: Build ${{ env.PRODUCT }}
+        run: pnpm build:product ${{ env.PRODUCT }}
+      # The MKW tools and template beside the installer, so one download has everything.
+      - name: Add MKW tools
+        shell: bash
+        run: |
+          mkdir -p build/out
+          cp build/${PRODUCT}/bundle/nsis/*-setup.exe build/out/
+          cp build/${PRODUCT}/bundle/nsis/*-portable.zip build/out/
+          cp -r mkw build/out/mkw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PRODUCT }}-windows-x64
+          path: build/out
+          if-no-files-found: error
+          retention-days: 30
