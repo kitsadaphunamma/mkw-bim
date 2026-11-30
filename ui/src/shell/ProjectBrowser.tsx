@@ -10,7 +10,7 @@
 import { hasModule } from '../platform/brand';
 import { openProfile } from '../modules/civil/profileStore';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { Box, Camera, ChartSpline, ChevronDown, ChevronRight, Copy, CopyPlus, FileText, ListPlus, Frame, Layers, Map as MapIcon, Plus, ScanSearch, Scissors, Settings2, Square, SquareStack, Table2, Trash2 } from 'lucide-react';
+import { Box, Camera, ChartSpline, ChevronDown, ChevronRight, Copy, CopyPlus, FileText, ListPlus, Frame, Layers, Map as MapIcon, PenLine, Plus, ScanSearch, Scissors, Settings2, Square, SquareStack, Table2, Trash2 } from 'lucide-react';
 import { notify, useUi } from '../app/store';
 import { execute, activeStorey, useSession } from '../engine/session';
 import { newSchedule } from '../modules/cost/schedules';
@@ -273,6 +273,11 @@ export function ProjectBrowser({ show }: { show?: 'project' | 'levels' | 'ifc' }
                 : <Row item={item} on={view === 'drawing' && ui.drawingViewId === item.id} open={() => showDrawing(item.id)}><Dup item={item} /></Row>}
             </Kind>
           )}
+          {/* 2D drafting views: details drawn by hand, a sheet brought in from a PDF or DXF (no model in them). */}
+          <Kind id={`${id}:drafting`} icon={<PenLine size={13} />} label="Drafting views" list={of('drafting')}
+            plus={set && <button type="button" className="icon mini" title="New drafting view" onClick={() => void execute('view.create', { kind: 'drafting', discipline }).then((r) => { const n = made(r); if (n) showDrawing(n); })}><Plus size={14} /></button>}>
+            {(item) => <Row item={item} on={view === 'drawing' && ui.drawingViewId === item.id} open={() => showDrawing(item.id)}><Dup item={item} /></Row>}
+          </Kind>
           {of('plane').length > 0 && (
             <Kind id={`${id}:planes`} icon={<Frame size={13} />} label="Reference planes" list={of('plane')}>
               {(item) => <Row item={item} on={view === 'drawing' && ui.drawingViewId === item.id} open={() => showDrawing(item.id)} />}

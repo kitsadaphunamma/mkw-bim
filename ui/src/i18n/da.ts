@@ -3,6 +3,9 @@
 import type { Language } from './index';
 
 export const DA: Record<string, string> = {
+  // 2D drafting views (project browser).
+  "Drafting views": "Tegningsvisninger",
+  "New drafting view": "Ny tegningsvisning",
   // A script's element (element.createBody) in Properties, and what a material draws as whatever its name's language (forum: a bridge modeller).
   "Reinforced concrete": "Armeret beton",
   "Aerated concrete blocks": "Porebetonblokke",

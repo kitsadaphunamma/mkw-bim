@@ -1,6 +1,9 @@
 /** The interface in Thai: each English phrase as the interface shows it, and its Thai. */
 
 export const TH: Record<string, string> = {
+  // 2D drafting views (project browser).
+  "Drafting views": "มุมมองเขียนแบบ 2 มิติ",
+  "New drafting view": "มุมมองเขียนแบบ 2 มิติใหม่",
   // A script's element (element.createBody) in Properties, and what a material draws as whatever its name's language (forum: a bridge modeller).
   "Reinforced concrete": "คอนกรีตเสริมเหล็ก",
   "Aerated concrete blocks": "บล็อกคอนกรีตมวลเบา",

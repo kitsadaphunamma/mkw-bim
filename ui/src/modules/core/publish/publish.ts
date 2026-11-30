@@ -23,7 +23,7 @@ export interface PublishChoice { sheets: string[]; views: string[]; formats: Pub
 export const DEFAULT_FORMATS: PublishFormats = { pdf: true, combined: false, dxf: false };
 
 /** The kinds of view a set takes: those that print as a drawing (schedules and profiles go on sheets). */
-export const PUBLISHABLE: ItemKind[] = ['plan', 'site', 'section', 'elevation', 'plane', '3d'];
+export const PUBLISHABLE: ItemKind[] = ['plan', 'site', 'section', 'elevation', 'plane', 'drafting', '3d'];
 export const KIND_LABEL: Record<string, string> = { plan: 'Floor plans', site: 'Site', section: 'Sections', elevation: 'Elevations', plane: 'Reference planes', '3d': '3D views' };
 
 /** The views a set can take, as the project browser lists them (a level's default plan until it has a plan of its own, the 3D view), in its order by kind. */

@@ -3,6 +3,9 @@
 import type { Language } from './index';
 
 export const LO: Record<string, string> = {
+  // 2D drafting views (project browser).
+  "Drafting views": "ມຸມມອງແຕ້ມແບບ 2 ມິຕິ",
+  "New drafting view": "ມຸມມອງແຕ້ມແບບ 2 ມິຕິໃໝ່",
   // A script's element (element.createBody) in Properties, and what a material draws as whatever its name's language (forum: a bridge modeller).
   "Reinforced concrete": "ຄອນກຣີດເສີມເຫຼັກ",
   "Aerated concrete blocks": "ບລັອກຄອນກຣີດມວນເບົາ",

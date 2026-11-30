@@ -1780,7 +1780,11 @@ public static class Views
                     if (Json.Number(a["depth"]) is { } pd) attrs["depth"] = pd;
                     name = (string?)a["name"] ?? $"Plane {ctx.Model.OfClass(Class).Count(v => v.Str("kind") == RefPlanes.Kind) + 1}";
                     break;
-                default: throw new CommandException("A view is a plan, a section, an elevation, a reference plane or a 3D view.");
+                case "drafting":
+                    // A 2D drafting view (a detail drawn by hand, a sheet brought in from a PDF or DXF): no model, only its drafting.
+                    name = (string?)a["name"] ?? $"Drafting view {ctx.Model.OfClass(Class).Count(v => v.Str("kind") == "drafting") + 1}";
+                    break;
+                default: throw new CommandException("A view is a plan, a section, an elevation, a reference plane, a drafting view or a 3D view.");
             }
             // Its own partial structure display (decision 500: a level's default plan given one from its corner becomes its plan view with it, one step).
             if (a["layers"] != null) attrs["styleOverrides"] = new JsonObject { ["layers"] = ViewStyles.LayersOf(a["layers"]) };

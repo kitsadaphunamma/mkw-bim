@@ -3,6 +3,9 @@
 import type { Language } from './index';
 
 export const ZH: Record<string, string> = {
+  // 2D drafting views (project browser).
+  "Drafting views": "绘图视图",
+  "New drafting view": "新建绘图视图",
   // A script's element (element.createBody) in Properties, and what a material draws as whatever its name's language (forum: a bridge modeller).
   "Reinforced concrete": "钢筋混凝土",
   "Aerated concrete blocks": "加气混凝土砌块",
