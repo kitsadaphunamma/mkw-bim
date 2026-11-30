@@ -18,6 +18,10 @@ on:
       - 'products/mkw.json'
       - 'desktop/**'
       - 'mkw/**'
+      - 'ui/**'
+      - 'engine/src/**'
+      - 'scripts/**'
+      - 'python/**'
       - '.github/workflows/build-windows-mkw.yml'
 
 concurrency:
