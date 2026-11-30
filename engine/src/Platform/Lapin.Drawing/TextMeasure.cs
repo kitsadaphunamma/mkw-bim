@@ -25,6 +25,9 @@ public static class TextMeasure
     /// <summary>A text's advance in em of its font (one line; a newline measures nothing).</summary>
     public static double Em(string s, string? font = null, bool bold = false)
     {
+        // A text with a Thai letter prints whole in the Thai font (PdfWriter), sized by its own cap height: its advance in
+        // Helvetica-sized em, so Width's h / CapHeight gives its paper width.
+        if (ThaiText.Has(s)) return ThaiText.Em(s, bold) * CapHeight / ThaiText.CapHeight(bold);
         var times = IsTimes(font);
         var w = 0.0;
         foreach (var ch in s)

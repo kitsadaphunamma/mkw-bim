@@ -47,17 +47,25 @@ public static class PdfWriter
             if (k < 0) { alphas.Add(a); k = alphas.Count - 1; }
             return k;
         }
-        var streams = pages.Select(p => Deflate(Encoding.Latin1.GetBytes(Content(p, Picture, Alpha)))).ToList();
+        var thai = new ThaiUse();
+        var streams = pages.Select(p => Deflate(Encoding.Latin1.GetBytes(Content(p, Picture, Alpha, thai)))).ToList();
         var times = pages.Any(p => p.Pens.Any(pen => pen.Texts.Any(t => t.Font == "times")));
-        var symbols = pages.Any(p => p.Pens.Any(pen => pen.Texts.Any(t => t.Text.Any(Greek.ContainsKey))));
-        return File(pages, streams, pictures, alphas, info, times, symbols);
+        var symbols = pages.Any(p => p.Pens.Any(pen => pen.Texts.Any(t => !ThaiText.Has(t.Text) && t.Text.Any(Greek.ContainsKey))));
+        return File(pages, streams, pictures, alphas, info, times, symbols, thai);
     }
 
     static string F(double v) => double.IsFinite(v) ? v.ToString("0.###", CultureInfo.InvariantCulture) : "0";
 
     static (double R, double G, double B) Rgb(string? css) => HexColor.Unit(css);
 
-    static string Content(PaperPage page, Func<string, int?> picture, Func<double, int> alpha)
+    /// <summary>The Thai font's glyphs a PDF prints (regular and bold), and the text each stands for.</summary>
+    sealed class ThaiUse
+    {
+        public readonly SortedDictionary<ushort, string>[] Glyphs = [new(), new()];
+        public bool Any(int weight) => Glyphs[weight].Count > 0;
+    }
+
+    static string Content(PaperPage page, Func<string, int?> picture, Func<double, int> alpha, ThaiUse thai)
     {
         // Paper y runs down; PDF's runs up.
         string X(double mm) => F(mm * Pt);
@@ -120,15 +128,16 @@ public static class PdfWriter
                 var seeText = HexColor.Alpha(pen.Stroke);
                 if (seeText < 0.999) c.Append("q /GS").Append(alpha(seeText)).Append(" gs\n");
                 c.Append("[] 0 d ").Append(F(r)).Append(' ').Append(F(g)).Append(' ').Append(F(b)).Append(" rg\n");
-                foreach (var t in pen.Texts) Text(c, t, X, Y);
+                foreach (var t in pen.Texts) Text(c, t, X, Y, thai);
                 if (seeText < 0.999) c.Append("Q\n");
             }
         }
         return c.ToString();
     }
 
-    static void Text(StringBuilder c, PenText t, Func<double, string> X, Func<double, string> Y)
+    static void Text(StringBuilder c, PenText t, Func<double, string> X, Func<double, string> Y, ThaiUse thai)
     {
+        if (ThaiText.Has(t.Text)) { Thai(c, t, X, Y, thai); return; }
         // The cap height is the text's height (paper mm): Helvetica's is 0.718 em.
         var size = t.Height / TextMeasure.CapHeight;
         var times = t.Font == "times";
@@ -155,6 +164,57 @@ public static class PdfWriter
             c.Append(" (").Append(runs[i].Greek ? EncodeGreek(runs[i].Text) : Encode(runs[i].Text)).Append(") Tj");
         }
         c.Append(" ET\n");
+    }
+
+    /// <summary>
+    /// A text with a Thai letter: whole in the embedded Thai font (/F6, bold /F7), its glyphs by id (Identity-H), placed and
+    /// anchored as any text, its size its height over the font's cap height.
+    /// </summary>
+    static void Thai(StringBuilder c, PenText t, Func<double, string> X, Func<double, string> Y, ThaiUse thai)
+    {
+        var size = t.Height / ThaiText.CapHeight(t.Bold);
+        var width = TextMeasure.Width(t.Text, t.Height, t.Font, t.Bold, t.Italic);
+        var rad = t.Angle * Math.PI / 180;
+        double cos = Math.Cos(rad), sin = Math.Sin(rad);
+        var ox = t.Anchor switch { "middle" => -width / 2, "end" => -width, _ => 0 };
+        var oy = t.Baseline == "middle" ? -t.Height / 2 : 0;
+        var x = t.At.X + ox * cos - oy * sin;
+        var y = t.At.Y - (ox * sin + oy * cos);
+        var k = t.Italic ? Math.Tan(12 * Math.PI / 180) : 0;
+        var used = thai.Glyphs[t.Bold ? 1 : 0];
+        var hex = new StringBuilder();
+        foreach (var (g, text, _) in ThaiText.Shape(t.Text, t.Bold))
+        {
+            hex.Append(g.ToString("X4"));
+            used.TryAdd(g, text);
+        }
+        c.Append("BT /").Append(t.Bold ? "F7" : "F6").Append(' ').Append(F(size * Pt)).Append(" Tf ")
+         .Append(F(cos)).Append(' ').Append(F(sin)).Append(' ').Append(F(k * cos - sin)).Append(' ').Append(F(k * sin + cos)).Append(' ')
+         .Append(X(x)).Append(' ').Append(Y(y)).Append(" Tm <").Append(hex).Append("> Tj ET\n");
+    }
+
+    /// <summary>The objects of an embedded Thai font from <paramref name="id"/>: Type0, its CIDFontType2, descriptor, file and ToUnicode.</summary>
+    static void ThaiFont(Action<string> obj, Action<byte[]> raw, int id, bool bold, SortedDictionary<ushort, string> glyphs)
+    {
+        var f = ThaiText.Font(bold);
+        var name = bold ? "Sarabun-Bold" : "Sarabun-Regular";
+        double U(int v) => v * 1000.0 / f.UnitsPerEm;
+        obj($"<< /Type /Font /Subtype /Type0 /BaseFont /{name} /Encoding /Identity-H /DescendantFonts [{id + 1} 0 R] /ToUnicode {id + 4} 0 R >>");
+        var w = string.Join(' ', glyphs.Keys.Select(g => $"{g} [{f.Width(g)}]"));
+        obj($"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{name} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {id + 2} 0 R /DW 0 /W [{w}] /CIDToGIDMap /Identity >>");
+        obj($"<< /Type /FontDescriptor /FontName /{name} /Flags 32 /FontBBox [{F(U(f.Box.X0))} {F(U(f.Box.Y0))} {F(U(f.Box.X1))} {F(U(f.Box.Y1))}] /ItalicAngle 0 /Ascent {F(U(f.Ascent))} /Descent {F(U(f.Descent))} /CapHeight {F(U(f.CapHeight))} /StemV {(bold ? 140 : 80)} /FontFile2 {id + 3} 0 R >>");
+        var file = Deflate(f.Data);
+        raw([.. Encoding.ASCII.GetBytes($"<< /Length {file.Length} /Length1 {f.Data.Length} /Filter /FlateDecode >>\nstream\n"), .. file, .. Encoding.ASCII.GetBytes("\nendstream")]);
+        var cmap = new StringBuilder("/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange\n");
+        foreach (var chunk in glyphs.Chunk(100))
+        {
+            cmap.Append(chunk.Length).Append(" beginbfchar\n");
+            foreach (var (g, text) in chunk) cmap.Append('<').Append(g.ToString("X4")).Append("> <").Append(Convert.ToHexString(Encoding.BigEndianUnicode.GetBytes(text))).Append(">\n");
+            cmap.Append("endbfchar\n");
+        }
+        cmap.Append("endcmap CMapName currentdict /CMap defineresource pop end end");
+        var data = Deflate(Encoding.ASCII.GetBytes(cmap.ToString()));
+        raw([.. Encoding.ASCII.GetBytes($"<< /Length {data.Length} /Filter /FlateDecode >>\nstream\n"), .. data, .. Encoding.ASCII.GetBytes("\nendstream")]);
     }
 
     /// <summary>Text in WinAnsi, the Romanian letters it lacks put in its unused codes (the font's /Differences names their glyphs).</summary>
@@ -197,7 +257,7 @@ public static class PdfWriter
     static string EncodeGreek(string s) => new(s.Select(ch => Greek[ch].Code).ToArray());
 
     /// <summary>Whether a letter prints as itself (else as '?').</summary>
-    public static bool CanEncode(char ch) => ch < 256 || Extra.ContainsKey(ch) || Greek.ContainsKey(ch);
+    public static bool CanEncode(char ch) => ch < 256 || Extra.ContainsKey(ch) || Greek.ContainsKey(ch) || ch is >= '\u0E00' and <= '\u0E7F';
 
     static string Encode(string s)
     {
@@ -219,7 +279,7 @@ public static class PdfWriter
         return ms.ToArray();
     }
 
-    static byte[] File(IReadOnlyList<PaperPage> pages, List<byte[]> streams, List<Raster> pictures, List<double> alphas, PdfInfo? info, bool times = false, bool symbols = false)
+    static byte[] File(IReadOnlyList<PaperPage> pages, List<byte[]> streams, List<Raster> pictures, List<double> alphas, PdfInfo? info, bool times = false, bool symbols = false, ThaiUse? thai = null)
     {
         // 1 catalog, 2 pages, 3 and 4 the fonts, then a page and its content for each, then the pictures (each with its alpha, if any).
         var objects = new List<byte[]>();
@@ -243,6 +303,11 @@ public static class PdfWriter
         var timesFonts = times ? $" /F3 {timesFirst} 0 R /F4 {timesFirst + 1} 0 R" : "";
         // The Symbol font (Greek letters) after them, only in a PDF that writes one.
         if (symbols) timesFonts += $" /F5 {timesFirst + (times ? 2 : 0)} 0 R";
+        // The Thai fonts (MKW BIM) last of all, five objects each, only in a PDF that prints Thai.
+        var thaiFirst = timesFirst + (times ? 2 : 0) + (symbols ? 1 : 0);
+        var thaiIds = new int[2];
+        for (int wgt = 0, next = thaiFirst; wgt < 2; wgt++)
+            if (thai?.Any(wgt) == true) { thaiIds[wgt] = next; timesFonts += $" /F{6 + wgt} {next} 0 R"; next += 5; }
         byte[] Stream(string dict, byte[] data) => [.. Encoding.ASCII.GetBytes($"<< /Length {data.Length} {dict} >>\nstream\n"), .. data, .. Encoding.ASCII.GetBytes("\nendstream")];
         for (var i = 0; i < pages.Count; i++)
         {
@@ -275,6 +340,8 @@ public static class PdfWriter
             Obj($"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding {encoding} >>");
         }
         if (symbols) Obj("<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>");
+        for (var wgt = 0; wgt < 2; wgt++)
+            if (thai != null && thai.Any(wgt)) ThaiFont(Obj, objects.Add, thaiIds[wgt], wgt == 1, thai.Glyphs[wgt]);
         using var f = new MemoryStream();
         void W(string s) => f.Write(Encoding.ASCII.GetBytes(s));
         W("%PDF-1.4\n");

@@ -7,6 +7,8 @@
   <ItemGroup>
     <EmbeddedResource Include="Export/dxf-r2000-skeleton.dxf" LogicalName="Lapin.Drawing.Export.dxf-r2000-skeleton.dxf" />
     <!-- The material standards Lapin ships (decision 681), as data. -->
+    <!-- Thai text in a PDF (MKW BIM): Sarabun, SIL Open Font License 1.1 (Export/Fonts/OFL.txt). -->
+    <EmbeddedResource Include="Export/Fonts/*.ttf" LogicalName="Lapin.Drawing.Fonts.%(Filename)%(Extension)" />
     <EmbeddedResource Include="MaterialStandards/*.json" LogicalName="Lapin.Drawing.MaterialStandards.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
