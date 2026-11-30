@@ -25,6 +25,9 @@ import { lazyPart } from '../platform/lazyPart';
 import { openOnboarding } from '../app/onboarding';
 import { MenuSub } from './MenuSub';
 import { ConnectAgentDialog } from './ConnectAgentDialog';
+import { brand } from '../platform/brand';
+// The edition's own guide (MKW BIM, in Thai), opened instead of the web guide while the interface is in its language.
+import { GuideTh, hasOwnGuide } from '../help/GuideTh';
 
 // Ask Lapin and its answers (help/faq.ts), fetched the first time it is opened.
 const AskDialog = lazyPart(() => import('../help/AskDialog').then((m) => m.AskDialog), { title: 'Ask Lapin' });
@@ -112,6 +115,7 @@ export function HelpMenu() {
   const [report, setReport] = useState<ReportStart | true | false>(false);
   const [asking, setAsking] = useState(false);
   const [about, setAbout] = useState(false);
+  const [guide, setGuide] = useState(false);
   const [messages, setMessages] = useState(false);
   const [agent, setAgent] = useState(false);
   // Messages: offered once this device has a key (a reply was asked for once), never to a guest of a shared session.
@@ -144,7 +148,7 @@ export function HelpMenu() {
         <div className="menu-pop" role="menu">
           <button type="button" role="menuitem" onClick={() => { setOpen(false); setAsking(true); }}>Ask Lapin…<kbd>F1</kbd></button>
           <button type="button" role="menuitem" onClick={() => { setOpen(false); openOnboarding('role'); }}>Interactive missions…</button>
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); openLink('guide'); }}>User guide</button>
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); if (hasOwnGuide(lang, brand.lang)) setGuide(true); else openLink('guide'); }}>User guide</button>
           <button type="button" role="menuitem" onClick={() => { setOpen(false); setReport(true); }}>Report an issue…</button>
           {hasKey && <button type="button" role="menuitem" onClick={() => { setOpen(false); setMessages(true); }}><span>Messages…</span>{unread > 0 && <span className="badge" data-no-i18n>{unread}</span>}</button>}
           <button type="button" role="menuitem" onClick={() => { setOpen(false); openLink('forum'); }}>Forum</button>
@@ -169,6 +173,7 @@ export function HelpMenu() {
         onReport={(q) => { setAsking(false); setReport(q ? { kind: 'question', title: q.length > 80 ? `${q.slice(0, 77)}…` : q, description: q } : true); }} />}
       {agent && <ConnectAgentDialog onClose={() => setAgent(false)} />}
       {messages && <MessagesDialog onClose={() => setMessages(false)} />}
+      {guide && <GuideTh onClose={() => setGuide(false)} />}
       {about && <AboutDialog version={info?.engineVersion} overrides={info?.overrides} onClose={() => setAbout(false)} />}
       {report && <ReportDialog onClose={() => setReport(false)} start={report === true ? undefined : report} />}
     </div>

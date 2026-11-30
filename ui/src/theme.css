@@ -1444,6 +1444,10 @@ button.mode-chip:hover { color: var(--accent); }
 .topbar.ribbon-icons .brand, .topbar.ribbon-dropdown .brand { padding: 2px 12px 3px 6px; font-size: 14px; }
 .topbar.ribbon-icons .search, .topbar.ribbon-dropdown .search { margin: 0 6px; padding: 2px 8px; flex-basis: 180px; }
 .topbar.ribbon-icons .icon, .topbar.ribbon-dropdown .icon { width: 24px; height: 24px; margin-bottom: 0; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 2px 9px; margin: 0 2px 4px 0; height: 26px; box-sizing: border-box; background: var(--accent-wash); border: 1px solid var(--accent); border-radius: 12px; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.lang-toggle:hover { background: var(--accent); color: #fff; }
+.start-lang-toggle { margin: 0 8px 0 0; }
+.topbar.ribbon-icons .lang-toggle, .topbar.ribbon-dropdown .lang-toggle { margin-bottom: 0; height: 24px; }
 .topbar.ribbon-icons .ask-me, .topbar.ribbon-dropdown .ask-me { margin-bottom: 0; height: 24px; }
 .topbar.ribbon-dropdown { position: relative; z-index: 12; }
 .tab.open { color: var(--accent); }
@@ -3681,3 +3685,18 @@ body.panel-dragging, body.panel-dragging * { cursor: grabbing !important; user-s
 /* Help → Connect an AI agent: a command to copy, with its Copy button. */
 .agent-snippet { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 10px; }
 .agent-snippet pre { flex: 1; min-width: 0; margin: 0; padding: 6px 8px; overflow-x: auto; white-space: pre; font-size: 12px; user-select: text; border: 1px solid var(--border, #8884); border-radius: 4px; }
+.role-lang { margin: 0; height: 24px; }
+
+/* MKW BIM's guide in Thai (help/GuideTh.tsx). */
+.dialog.guide-th { width: min(980px, 94vw); height: min(720px, 90vh); display: flex; flex-direction: column; }
+.guide-th-body { flex: 1; display: flex; min-height: 0; }
+.guide-th-nav { width: 230px; flex: none; overflow-y: auto; border-right: 1px solid var(--rule); padding: 6px 0; display: flex; flex-direction: column; }
+.guide-th-nav button { text-align: left; background: none; border: none; padding: 7px 14px; cursor: pointer; color: var(--ink); font: inherit; font-size: 13px; }
+.guide-th-nav button:hover { background: var(--accent-wash); }
+.guide-th-nav button.on { background: var(--accent-wash); font-weight: 600; border-left: 3px solid var(--accent); }
+.guide-th-page { flex: 1; overflow-y: auto; padding: 10px 22px 22px; font-size: 14px; line-height: 1.65; }
+.guide-th-page table { border-collapse: collapse; margin: 6px 0; }
+.guide-th-page th, .guide-th-page td { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
+.guide-th-page code { background: var(--wash); padding: 0 4px; border-radius: 3px; }
+.guide-th-foot { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--rule); }
+.guide-th-foot .spacer { flex: 1; }

@@ -23,6 +23,7 @@ import { discardWork, enter, isDesktop, listRecovery, newProject, openProject, p
 import { notify, useUi } from '../app/store';
 import { openLink } from './support';
 import { LANGUAGES, setLang, useLang, type Lang } from '../i18n';
+import { LangToggle } from './LangToggle';
 import { CdeStart } from './CdeStart';
 import { detectCde, useCde } from '../engine/cdeServer';
 
@@ -147,7 +148,7 @@ function LocalStart({ cde }: { cde: boolean }) {
       <footer className="start-foot muted small">
         <span>Lapin · Ciuntuc BIM Studio · <button type="button" className="link" onClick={() => openLink('forum')}>Forum</button> · <button type="button" className="link" onClick={() => openLink('community')}>Community on Skool</button> · <button type="button" className="link" onClick={() => openLink('site')}>lapinbim.com</button></span>
         <span>
-          <label className="start-lang"><Globe size={14} aria-hidden /><select value={lang} aria-label="Language" onChange={(e) => setLang(e.target.value as Lang)}>
+          <LangToggle className="start-lang-toggle" /><label className="start-lang"><Globe size={14} aria-hidden /><select value={lang} aria-label="Language" onChange={(e) => setLang(e.target.value as Lang)}>
             {LANGUAGES.map((l) => <option key={l.id} value={l.id} data-no-i18n>{l.name}</option>)}
           </select></label>
           {' · '}Ctrl+N new · Ctrl+O open · Ctrl+S save

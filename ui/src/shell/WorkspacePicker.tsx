@@ -4,6 +4,7 @@
  * The project stays one: a hidden tab's tools are still in Commands… and the shortcuts.
  */
 
+import { LangToggle } from './LangToggle';
 import { Building2, Compass, Layers, PenTool, Play, Route, Wrench } from 'lucide-react';
 import { choosePreset, chooseWorkspace, useInterface, visibleTabIds, WORKSPACE_IDS, WORKSPACE_LABELS, type InterfacePreset, type WorkspaceId } from '../app/interface';
 import { NAV_STYLE_IDS, NAV_STYLES, type NavStyleId } from '../app/navStyle';
@@ -76,6 +77,7 @@ export function RoleSelector() {
       <div className="role-head">
         <p className="eyebrow">Your role</p>
         <div className="role-quick">
+          <LangToggle className="role-lang" />
           <button type="button" className="role-sandbox-btn" disabled={!connected} data-testid="launch-sandbox"
             title="Start a ~70% pre-built mini-project with interactive missions for your role"
             onClick={() => void launchRoleSandbox(s.workspace)}>
