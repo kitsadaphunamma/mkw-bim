@@ -6,7 +6,7 @@ A program that needs Lapin's own results without the interface (a CDE server che
 dotnet Lapin.Host.dll --product product.json --modules-dir modules --run job.json --out answer.json   # or --run - (standard input), no --out (standard output)
 ```
 
-No port is opened, no recovery journal or project copy is kept, and nothing is written but what the job asks (`saveAs`); the run's temporary folder is removed after it. Exit code 0 when the job ran (each step says whether it went through), 1 when it could not (unreadable, a project that does not open, a save that failed). The code: `engine/src/Host/Lapin.Host/HeadlessRun.cs`, its tests `engine/tests/Lapin.Engine.Tests/HeadlessRunTests.cs`.
+No port is opened, no recovery journal or project copy is kept, and nothing is written but what the job asks (`pdf`, `saveAs`); the run's temporary folder is removed after it. Exit code 0 when the job ran (each step says whether it went through), 1 when it could not (unreadable, a project that does not open, a save that failed). The code: `engine/src/Host/Lapin.Host/HeadlessRun.cs`, its tests `engine/tests/Lapin.Engine.Tests/HeadlessRunTests.cs`.
 
 ## The job
 
@@ -25,6 +25,7 @@ No port is opened, no recovery journal or project copy is kept, and nothing is w
 - `open`: a `.lapin` file, opened as the desktop opens it (an older format brought up to date). Without it a new project starts (`plain`: one ground floor).
 - `steps`: calls of the engine's protocol, one of `doc.execute` (a command: one undo step, as ever), `doc.query`, `session.info`, `session.catalogue`. They run **as a guest editor** (`Caller("headless", "editor")`), so the dispatcher's guest rules apply on top: no file of the computer named in the arguments, no project script, no module that reaches the network. A step that fails does not stop the others.
 - A step takes an earlier step's answer with `{"$step": <n>, "path": "a.b.0"}` anywhere in its params (members by name, array items by number); it fails when that step failed.
+- `pdf`: every sheet of the project printed to that file after the steps, as File → Export → PDF prints them (MKW BIM, decision 926: a permit set of a few hundred thousand lines is built, printed and saved this way, the window never loading it).
 - `saveAs`: the project written there after the steps (tools and tests that make projects); a server's check never passes it.
 
 ## The answer

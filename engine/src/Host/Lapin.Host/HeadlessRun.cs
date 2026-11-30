@@ -12,13 +12,13 @@ namespace Lapin.Host;
 /// with it. Nothing is written but what the job asks for (<c>saveAs</c>): no recovery journal, no copy of the project, no port.
 /// <code>
 /// {"open": "/path/project.lapin" | null, "steps": [{"method": "doc.execute"|"doc.query"|"session.info"|"session.catalogue", "params": {…}}],
-///  "saveAs": "/path/new.lapin"?}
+///  "pdf": "/path/sheets.pdf"?, "saveAs": "/path/new.lapin"?}
 /// </code>
 /// A step's params may take an earlier step's answer: <c>{"$step": 0, "path": "id"}</c> anywhere in them is replaced by step 0's
 /// result at that path (members by name, array items by number, dotted). The answer:
 /// <code>
 /// {"ok": true, "engine": {"version", "product", "modules"}, "open": {"notes", "absent"} | null,
-///  "steps": [{"method", "result"} | {"method", "error"}], "saved": "/path"?, "milliseconds": n}
+///  "steps": [{"method", "result"} | {"method", "error"}], "pdf": {"path", "bytes"}?, "saved": "/path"?, "milliseconds": n}
 /// </code>
 /// A step that fails does not stop the others (a step taking its answer fails too). <c>ok</c> is false, with <c>error</c>, only
 /// when the job itself could not run: unreadable, a project that does not open, a save that failed.
@@ -90,6 +90,13 @@ public static class HeadlessRun
         }
         answer["steps"] = steps;
 
+        // The project's sheets printed (MKW BIM, decision 926): a set too large for the window is built, printed and saved here.
+        if ((string?)job["pdf"] is { Length: > 0 } pdf)
+        {
+            var (printed, pdfError) = await Call(dispatcher, new JsonObject { ["method"] = "export.pdf", ["params"] = new JsonObject { ["path"] = Path.GetFullPath(pdf) } }, Caller.Local);
+            if (pdfError != null) return Failed($"The sheets were not printed: {pdfError}");
+            answer["pdf"] = new JsonObject { ["path"] = Path.GetFullPath(pdf), ["bytes"] = printed?["bytes"]?.DeepClone() };
+        }
         if ((string?)job["saveAs"] is { Length: > 0 } saveAs)
         {
             var (_, saveError) = await Call(dispatcher, new JsonObject { ["method"] = "project.save", ["params"] = new JsonObject { ["path"] = Path.GetFullPath(saveAs) } }, Caller.Local);

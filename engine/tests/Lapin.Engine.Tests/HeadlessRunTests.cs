@@ -123,4 +123,24 @@ public class HeadlessRunTests
         Assert.False((bool)answer["ok"]!);
         Assert.StartsWith("The project did not open", (string?)answer["error"]);
     }
+
+    [Fact]
+    public async Task A_job_prints_the_sheets_it_made()
+    {
+        var dir = Directory.CreateTempSubdirectory("lapin-headless-").FullName;
+        try
+        {
+            var pdf = Path.Combine(dir, "set.pdf");
+            var answer = await HeadlessRun.Run(NewSession(), PackageFiles.Create(), new JsonObject
+            {
+                ["steps"] = new JsonArray(Exec("sheet.create", new JsonObject { ["paper"] = "custom", ["paperWidth"] = 420, ["paperHeight"] = 297, ["number"] = "ST-101", ["name"] = "แปลนฐานราก" })),
+                ["pdf"] = pdf,
+            });
+            Assert.True((bool)answer["ok"]!, answer.ToJsonString());
+            Assert.Equal(pdf, (string?)answer["pdf"]!["path"]);
+            Assert.StartsWith("%PDF", System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(pdf), 0, 4));
+            Assert.Null(answer["saved"]);
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
 }
