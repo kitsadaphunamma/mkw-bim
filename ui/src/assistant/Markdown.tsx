@@ -25,7 +25,8 @@ const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, ''
 const isRule = (line: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 
 export function Markdown({ text }: { text: string }) {
-  const lines = text.split('\n');
+  // \r\n too (a file checked out on Windows): a heading ending in \r matched no rule and the loop never moved on.
+  const lines = text.split(/\r?\n/);
   const blocks: ReactNode[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -74,6 +75,7 @@ export function Markdown({ text }: { text: string }) {
     if (!line.trim()) { i++; continue; }
     const para: string[] = [];
     while (i < lines.length && lines[i].trim() && !/^\s*\|/.test(lines[i]) && !/^\s*([-*•]|\d+[.)])\s+/.test(lines[i]) && !/^\s*```/.test(lines[i]) && !/^\s*#{1,3}\s+/.test(lines[i])) { para.push(lines[i].replace(/^#+\s*/, '')); i++; }
+    if (!para.length) { para.push(line); i++; } // never stand still on a line no rule takes
     blocks.push(<p key={`p${i}`}>{para.map((p, k) => <Fragment key={k}>{k > 0 && <br />}{inline(p)}</Fragment>)}</p>);
   }
   return <>{blocks}</>;

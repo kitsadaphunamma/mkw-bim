@@ -18,7 +18,7 @@ export interface GuidePage { id: string; title: string; text: string }
 /** The pages, in the order of their file names (01-…, 02-…), each titled by its first heading. */
 export function guidePages(raw: Record<string, string> = RAW): GuidePage[] {
   return Object.keys(raw).sort().map((path) => {
-    const text = raw[path];
+    const text = raw[path].replace(/\r\n?/g, '\n');
     const id = path.replace(/^.*\//, '').replace(/\.md$/, '');
     const title = /^#\s+(.+)$/m.exec(text)?.[1]?.trim() ?? id.replace(/^\d+-/, '');
     return { id, title, text };
