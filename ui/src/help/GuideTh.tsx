@@ -5,6 +5,7 @@
  */
 
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BookOpen, ExternalLink, X } from 'lucide-react';
 import { Markdown } from '../assistant/Markdown';
 import { useDialogFocus, useEscapeClose } from '../shell/dialogFocus';
@@ -33,7 +34,9 @@ export function GuideTh({ onClose }: { onClose: () => void }) {
   const focus = useDialogFocus<HTMLDivElement>();
   useEscapeClose(onClose);
   const page = pages[at];
-  return (
+  // On the page itself (a portal to <body>), never inside the top bar that opens it: the bar measures itself to fit its
+  // tools, and a window-sized dialog inside it made that measuring loop until the window ran out of memory.
+  return createPortal(
     <div className="dialog-backdrop" role="dialog" aria-label="คู่มือ MKW BIM" tabIndex={-1} ref={focus} data-no-i18n>
       <div className="dialog guide-th">
         <header className="dialog-head">
@@ -56,6 +59,7 @@ export function GuideTh({ onClose }: { onClose: () => void }) {
           <button type="button" className="btn" onClick={() => openLink('guide')}><ExternalLink size={13} aria-hidden /> คู่มือฉบับเต็ม (เว็บ ภาษาอังกฤษ)</button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
