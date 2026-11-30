@@ -1,6 +1,6 @@
 /** A submenu: an item that opens a menu beside it (File → Import ▸, Help → Language ▸). */
 
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 
 /**
@@ -9,17 +9,32 @@ import { ChevronRight } from 'lucide-react';
  */
 export function MenuSub({ label, children, toLeft }: { label: string; children: React.ReactNode; /** Opens to the left of its item (a menu at the window's right edge). */ toLeft?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [at, setAt] = useState<React.CSSProperties>({});
+  const [at, setAt] = useState<React.CSSProperties>({ visibility: 'hidden' });
   const item = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const show = () => {
+  const closing = useRef<number | undefined>(undefined);
+  const cancelClose = () => { if (closing.current !== undefined) { window.clearTimeout(closing.current); closing.current = undefined; } };
+  const show = () => { cancelClose(); setOpen(true); };
+  // Leaving the item on the way to the submenu must not close it: a short grace, cancelled when the pointer arrives.
+  const leave = () => { cancelClose(); closing.current = window.setTimeout(() => { closing.current = undefined; setOpen(false); }, 350); };
+  useLayoutEffect(() => () => cancelClose(), []);
+  // Placed against its item once its size is known: beside it (left or right, whichever fits), kept on screen, and corrected for an
+  // ancestor that makes "fixed" relative to itself (a transform or filter), so it always touches its item.
+  useLayoutEffect(() => {
+    if (!open) { setAt({ visibility: 'hidden' }); return; }
     const r = item.current?.getBoundingClientRect();
-    if (r) {
-      const top = Math.max(0, Math.min(r.top - 6, window.innerHeight - 320));
-      setAt(toLeft ? { right: Math.max(0, window.innerWidth - r.left - 2), top } : { left: Math.min(r.right - 2, Math.max(0, window.innerWidth - 300)), top });
-    }
-    setOpen(true);
-  };
+    const b = box.current;
+    if (!r || !b) return;
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const right = r.right - 2, left = r.left - w + 2;
+    const fitsRight = right + w <= window.innerWidth, fitsLeft = left >= 0;
+    let x = toLeft ? (fitsLeft ? left : fitsRight ? right : 0) : (fitsRight ? right : fitsLeft ? left : Math.max(0, window.innerWidth - w));
+    let y = Math.max(0, Math.min(r.top - 6, window.innerHeight - h - 4));
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    const got = b.getBoundingClientRect();
+    x += x - got.left; y += y - got.top;
+    setAt({ left: x, top: y });
+  }, [open, toLeft]);
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
       if (e.target !== item.current) return;
@@ -27,7 +42,7 @@ export function MenuSub({ label, children, toLeft }: { label: string; children: 
       requestAnimationFrame(() => box.current?.querySelector<HTMLElement>('[role=menuitem]')?.focus());
     } else if (e.key === 'ArrowLeft' || e.key === 'Escape') {
       if (!open) return;
-      e.preventDefault(); e.stopPropagation(); setOpen(false); item.current?.focus();
+      e.preventDefault(); e.stopPropagation(); cancelClose(); setOpen(false); item.current?.focus();
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const inside = box.current?.contains(e.target as Node);
       if (!inside) return;
@@ -38,9 +53,9 @@ export function MenuSub({ label, children, toLeft }: { label: string; children: 
     }
   };
   return (
-    <div className="menu-sub" data-menu-sub-of={label} onMouseEnter={show} onMouseLeave={() => setOpen(false)} onKeyDown={onKey}>
+    <div className="menu-sub" data-menu-sub-of={label} onMouseEnter={show} onMouseLeave={leave} onKeyDown={onKey}>
       <button type="button" role="menuitem" data-menu-sub={label} ref={item} className={open ? 'open' : undefined} aria-haspopup="menu" aria-expanded={open} onClick={show}>{label}<ChevronRight size={13} aria-hidden /></button>
-      {open && <div className="menu sub" role="menu" ref={box} style={at}>{children}</div>}
+      {open && <div className="menu sub" role="menu" ref={box} style={at} onMouseEnter={cancelClose} onMouseLeave={leave}>{children}</div>}
     </div>
   );
 }
